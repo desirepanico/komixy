@@ -67,8 +67,9 @@ describe('DiscoverRow', () => {
     await fixture.whenStable();
     expect(html.querySelectorAll('app-comic-card-skeleton').length).toBe(6);
     expect(html.querySelector('app-comic-card')).toBeNull();
+    expect(html.querySelector('[aria-busy="true"]')).not.toBeNull();
     fixture.componentInstance.grid.set(true);
     await fixture.whenStable();
-    expect(html.querySelectorAll('app-comic-card-skeleton').length).toBe(6);
+    expect(html.querySelectorAll('li[aria-hidden="true"]').length).toBe(6);
   });
 });

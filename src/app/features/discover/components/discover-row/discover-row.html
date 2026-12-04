@@ -12,7 +12,7 @@
   }
 </div>
 
-<div class="mt-5">
+<div class="mt-5" [attr.aria-busy]="loading()">
   @if (grid()) {
     <ul
       class="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[repeat(auto-fill,minmax(9.75rem,1fr))]"
@@ -20,7 +20,7 @@
     >
       @if (loading()) {
         @for (n of placeholders; track n) {
-          <li><app-comic-card-skeleton /></li>
+          <li aria-hidden="true"><app-comic-card-skeleton /></li>
         }
       } @else {
         @for (comic of items(); track comic.id) {
