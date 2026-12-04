@@ -113,7 +113,7 @@ describe('ComicCard', () => {
 
   it("ospita nello spazio in alto a destra l'azione passata da chi la usa", async () => {
     const { html } = await create();
-    expect(html.querySelector('app-comic-card img + div button')?.textContent).toContain('azione');
+    expect(html.querySelector('app-comic-card app-image + div button')?.textContent).toContain('azione');
   });
 
   it('da tastiera si raggiunge solo il link, senza tabindex che lo escluda', async () => {

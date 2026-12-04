@@ -1,0 +1,14 @@
+@if (!loaded()) {
+  <app-skeleton class="absolute inset-0 rounded-none" />
+}
+<img
+  class="size-full object-cover"
+  [class]="imageClass()"
+  [src]="src()"
+  [alt]="alt()"
+  [attr.loading]="loading()"
+  [attr.fetchpriority]="fetchPriority()"
+  draggable="false"
+  (load)="loaded.set(true)"
+  (error)="loaded.set(true)"
+/>

@@ -15,7 +15,7 @@ import {
 import { Button } from '@shared/components/button/button';
 import { EmptyState } from '@shared/components/empty-state/empty-state';
 import { Message } from '@shared/components/message/message';
-import { Skeleton } from '@shared/components/skeleton/skeleton';
+import { Image } from '@shared/components/image/image';
 import { Tag } from '@shared/components/tag/tag';
 import { map } from 'rxjs';
 
@@ -29,7 +29,7 @@ import { WeeklyRankingService } from '@shared/services/weekly-ranking/weekly-ran
 /** La posizione in classifica compare solo a busta aperta (niente spoiler). */
 @Component({
   selector: 'app-comic-detail-page',
-  imports: [RouterLink, TranslocoPipe, NgIcon, Button, EmptyState, Message, Skeleton, Tag],
+  imports: [RouterLink, TranslocoPipe, NgIcon, Button, EmptyState, Image, Message, Tag],
   providers: [
     provideIcons({
       matAddOutline,
@@ -70,8 +70,6 @@ export class ComicDetailPage {
     return this._ranking.entries().find((entry) => entry.comic.id === comic.id)?.rank ?? null;
   });
 
-  /** Finché la copertina non è arrivata si vede lo skeleton */
-  protected readonly coverLoaded = signal<boolean>(false);
   protected readonly copied = signal<boolean>(false);
 
   protected toggleSaved(): void {

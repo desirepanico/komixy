@@ -18,18 +18,11 @@
 
   @if (comic(); as comic) {
     <div class="flex gap-4">
-      <div class="relative aspect-2/3 h-50 shrink-0 overflow-hidden rounded-xl bg-surface-800">
-        @if (!coverLoaded()) {
-          <app-skeleton class="absolute inset-0 rounded-none" />
-        }
-        <img
-          class="size-full object-cover"
-          [src]="comic.coverUrl"
-          (load)="coverLoaded.set(true)"
-          (error)="coverLoaded.set(true)"
-          [alt]="'mangaCard.coverAlt' | transloco: { title: comic.title }"
-        />
-      </div>
+      <app-image
+        class="aspect-2/3 h-50 shrink-0 rounded-xl"
+        [src]="comic.coverUrl"
+        [alt]="'mangaCard.coverAlt' | transloco: { title: comic.title }"
+      />
 
       <div class="flex min-w-0 flex-col items-start gap-2">
         @if (weeklyRank(); as rank) {

@@ -1,9 +1,9 @@
-import { Component, computed, inject, input, signal, ViewEncapsulation } from '@angular/core';
+import { Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ComicsNavigationService } from '@features/comics/services/comics-navigation/comics-navigation.service';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { BookmarkButton } from '@shared/components/bookmark-button/bookmark-button';
-import { Skeleton } from '@shared/components/skeleton/skeleton';
+import { Image } from '@shared/components/image/image';
 import { Tag } from '@shared/components/tag/tag';
 import { editionSeverity } from '@shared/utils/edition-severity/edition-severity';
 import { InView } from '@shared/directives/in-view/in-view.directive';
@@ -12,7 +12,7 @@ import { ComicItem } from '@shared/models/comic.model';
 /** Tutta la riga è un link (titolo stirato); il segnalibro resta cliccabile. */
 @Component({
   selector: 'app-comic-rank-card',
-  imports: [RouterLink, TranslocoPipe, Skeleton, Tag, BookmarkButton, InView],
+  imports: [RouterLink, TranslocoPipe, Image, Tag, BookmarkButton, InView],
   templateUrl: './comic-rank-card.html',
   styleUrl: './comic-rank-card.css',
   encapsulation: ViewEncapsulation.None,
@@ -32,7 +32,6 @@ export class ComicRankCard {
   public readonly priority = input<boolean>(false);
 
   /** Finché la copertina non è arrivata si vede lo skeleton */
-  protected readonly coverLoaded = signal<boolean>(false);
   protected readonly comicLink = computed(() => this._comicsNavigation.detailLink(this.comic().id));
   /** Solo la prima copertina ha priorità alta: è l'elemento più grande */
   protected readonly fetchPriority = computed(() =>

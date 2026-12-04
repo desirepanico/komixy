@@ -1,10 +1,10 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ComicItem } from '../../models/comic.model';
 import { editionSeverity } from '../../utils/edition-severity/edition-severity';
 import { CardFrame } from '../card-frame/card-frame';
-import { Skeleton } from '../skeleton/skeleton';
+import { Image } from '../image/image';
 import { Tag } from '../tag/tag';
 
 /**
@@ -16,16 +16,13 @@ import { Tag } from '../tag/tag';
  */
 @Component({
   selector: 'app-comic-card',
-  imports: [TranslocoPipe, RouterLink, CardFrame, Skeleton, Tag],
+  imports: [TranslocoPipe, RouterLink, CardFrame, Image, Tag],
   templateUrl: './comic-card.html',
   host: { class: 'block h-full' },
 })
 export class ComicCard {
   public readonly comic = input.required<ComicItem>();
   public readonly link = input<readonly string[] | null>(null);
-
-  /** Finché la copertina non è arrivata si vede lo skeleton */
-  protected readonly coverLoaded = signal<boolean>(false);
 
   protected readonly isRare = computed(() => this.comic().editionType !== null);
   protected readonly editionSeverity = computed(() => editionSeverity(this.comic().editionType));

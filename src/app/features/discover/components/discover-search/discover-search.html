@@ -140,13 +140,10 @@
                   class="shrink-0 text-primary-400"
                   aria-hidden="true"
                 />
-              } @else {
-                <img
+              } @else if (option.cover) {
+                <app-image
                   [src]="option.cover"
-                  alt=""
-                  width="34"
-                  height="46"
-                  class="h-11.5 w-8.5 shrink-0 rounded-[7px] border border-surface-700 object-cover"
+                  class="h-11.5 w-8.5 shrink-0 rounded-[7px] border border-surface-700"
                 />
               }
               <span class="min-w-0 flex-1">

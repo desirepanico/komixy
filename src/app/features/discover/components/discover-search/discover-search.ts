@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
+import { Image } from '@shared/components/image/image';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   matCloseOutline,
@@ -32,7 +33,7 @@ import { shortcutModifier } from '../../utils/shortcut-modifier/shortcut-modifie
  */
 @Component({
   selector: 'app-discover-search',
-  imports: [Button, NgIcon, TranslocoPipe],
+  imports: [Button, Image, NgIcon, TranslocoPipe],
   providers: [
     provideIcons({ matCloseOutline, matHistoryOutline, matPersonOutline, matSearchOutline }),
   ],

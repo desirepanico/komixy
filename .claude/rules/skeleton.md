@@ -6,6 +6,8 @@ paths:
 
 # Regole sugli skeleton
 
+- **Tre strumenti, in quest'ordine di scelta**: `app-image` per ogni immagine che arriverà dal backend (le copertine dei volumi: card, righe, dettaglio, miniature della ricerca). Le copertine decorative e fisse di login e schede Manga/Fumetti restano `<img>` senza skeleton, `app-skeleton` per i blocchi di dati di una chiamata, lo skeleton di `index.html` solo all'avvio. Non si ricostruisce a mano il contenitore con `loaded` + `<img>` + `app-skeleton`: è ciò che fa `app-image` (resta lo skeleton finché `load` o `error`, e si riaccende se cambia `src`).
+- Lo skeleton va **solo su ciò che è dinamico**: immagini che arrivano da `coverUrl` o da un'API, dati di una richiesta. Mai su testi traduzioni, icone, loghi e immagini statiche in `public/img` (`NgOptimizedImage`), e nemmeno su dati già in memoria.
 - Un contenuto che arriva in ritardo (immagini remote, dati da una richiesta) mostra uno skeleton al suo posto, non un vuoto né un salto di layout. Si usa `app-skeleton` (`shared/components/skeleton`): non riscrivere `animate-pulse` e `bg-surface-800` nelle pagine.
 - Lo skeleton ha le stesse misure del contenuto vero (le classi di larghezza, altezza e raggio vanno sul tag `app-skeleton` o sul suo contenitore), così quando il contenuto arriva nulla si sposta.
 - Si mostra con `@if` su un signal (`loaded`, `loading`) e sparisce quando il contenuto è pronto, anche in caso di errore: non resta mai acceso.

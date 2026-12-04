@@ -1,16 +1,10 @@
 <!-- Il link sta sul titolo e il suo ::after copre tutta la carta -->
 <app-card-frame class="block h-full" [rare]="isRare()" [interactive]="link() !== null">
   <div class="relative aspect-3/4 w-full shrink-0 overflow-hidden rounded-lg bg-surface-800">
-    @if (!coverLoaded()) {
-      <app-skeleton class="absolute inset-0 rounded-none" />
-    }
-    <img
-      class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    <app-image
+      class="absolute inset-0 rounded-none"
+      imageClass="transition-transform duration-300 group-hover:scale-[1.03]"
       [src]="comic().coverUrl"
-      loading="lazy"
-      draggable="false"
-      (load)="coverLoaded.set(true)"
-      (error)="coverLoaded.set(true)"
       [alt]="'mangaCard.coverAlt' | transloco: { title: comic().title }"
     />
 
