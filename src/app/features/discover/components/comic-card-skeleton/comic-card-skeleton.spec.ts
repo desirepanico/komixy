@@ -15,7 +15,7 @@ describe('ComicCardSkeleton', () => {
   it('ha la cornice, la copertina 3:4 e tre righe di testo', () => {
     expect(host().querySelector('app-card-frame')).not.toBeNull();
     expect(host().querySelector('app-skeleton.aspect-3\\/4')).not.toBeNull();
-    expect(host().querySelectorAll('app-skeleton-text').length).toBe(3);
+    expect(host().querySelectorAll('app-skeleton').length).toBe(4);
   });
 
   it('è nascosto ai lettori di schermo', () => {

@@ -18,25 +18,37 @@
       class="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[repeat(auto-fill,minmax(9.75rem,1fr))]"
       [attr.aria-label]="title()"
     >
-      @for (comic of items(); track comic.id) {
-        <li
-          class="animate-[discover-row-card-in_350ms_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none"
-          [style.animation-delay.ms]="$index * 28"
-        >
-          <app-comic-card [comic]="comic" [link]="comicsNavigation.detailLink(comic.id)">
-            <app-bookmark-button cardAction [comicId]="comic.id" />
-          </app-comic-card>
-        </li>
+      @if (loading()) {
+        @for (n of placeholders; track n) {
+          <li><app-comic-card-skeleton /></li>
+        }
+      } @else {
+        @for (comic of items(); track comic.id) {
+          <li
+            class="animate-[discover-row-card-in_350ms_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none"
+            [style.animation-delay.ms]="$index * 28"
+          >
+            <app-comic-card [comic]="comic" [link]="comicsNavigation.detailLink(comic.id)">
+              <app-bookmark-button cardAction [comicId]="comic.id" />
+            </app-comic-card>
+          </li>
+        }
       }
     </ul>
   } @else {
     <app-horizontal-scroller [ariaLabel]="title()">
-      @for (comic of items(); track comic.id) {
-        <div class="w-40 shrink-0 snap-start lg:w-44">
-          <app-comic-card [comic]="comic" [link]="comicsNavigation.detailLink(comic.id)">
-            <app-bookmark-button cardAction [comicId]="comic.id" />
-          </app-comic-card>
-        </div>
+      @if (loading()) {
+        @for (n of placeholders; track n) {
+          <div class="w-40 shrink-0 snap-start lg:w-44"><app-comic-card-skeleton /></div>
+        }
+      } @else {
+        @for (comic of items(); track comic.id) {
+          <div class="w-40 shrink-0 snap-start lg:w-44">
+            <app-comic-card [comic]="comic" [link]="comicsNavigation.detailLink(comic.id)">
+              <app-bookmark-button cardAction [comicId]="comic.id" />
+            </app-comic-card>
+          </div>
+        }
       }
     </app-horizontal-scroller>
   }

@@ -14,12 +14,14 @@ import { DiscoverRow } from './discover-row';
     [count]="count()"
     [items]="items"
     [grid]="grid()"
+    [loading]="loading()"
   />`,
 })
 class Host {
   public readonly items: CatalogItem[] = TestBed.inject(ComicCatalogService).items().slice(0, 3);
   public readonly grid = signal<boolean>(false);
   public readonly count = signal<number | null>(null);
+  public readonly loading = signal<boolean>(false);
 }
 
 describe('DiscoverRow', () => {
@@ -57,5 +59,16 @@ describe('DiscoverRow', () => {
     fixture.componentInstance.grid.set(true);
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('ul')?.getAttribute('aria-label')).toBe('Titolo');
+  });
+
+  it('con `loading` mostra le card scheletro al posto dei volumi, anche in griglia', async () => {
+    const html = fixture.nativeElement as HTMLElement;
+    fixture.componentInstance.loading.set(true);
+    await fixture.whenStable();
+    expect(html.querySelectorAll('app-comic-card-skeleton').length).toBe(6);
+    expect(html.querySelector('app-comic-card')).toBeNull();
+    fixture.componentInstance.grid.set(true);
+    await fixture.whenStable();
+    expect(html.querySelectorAll('app-comic-card-skeleton').length).toBe(6);
   });
 });
