@@ -9,6 +9,7 @@ import {
   PACK_CARD_WIDTH_PX,
 } from '../../constants/pack.const';
 import { CardFrame } from '../card-frame/card-frame';
+import { Image } from '../image/image';
 import { RankingEntry } from '../../models/ranking-entry.model';
 
 /**
@@ -17,7 +18,7 @@ import { RankingEntry } from '../../models/ranking-entry.model';
  */
 @Component({
   selector: 'app-pack-card',
-  imports: [TranslocoPipe, NgOptimizedImage, CardFrame],
+  imports: [TranslocoPipe, NgOptimizedImage, CardFrame, Image],
   templateUrl: './pack-card.html',
   host: {
     class: 'block shrink-0',

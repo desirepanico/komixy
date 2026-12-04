@@ -21,12 +21,7 @@
       <app-card-frame class="block size-full" [rare]="isRare()" [compact]="isCompact()">
         @if (isCompact()) {
           <div class="relative size-full overflow-hidden rounded-lg bg-surface-800">
-            <img
-              class="size-full object-cover"
-              [src]="entry().comic.coverUrl"
-              alt=""
-              draggable="false"
-            />
+            <app-image class="size-full" [src]="entry().comic.coverUrl" />
 
             @if (hasSheen()) {
               <span
@@ -45,12 +40,7 @@
           <div
             class="relative aspect-3/4 w-full shrink-0 overflow-hidden rounded-lg bg-surface-800"
           >
-            <img
-              class="size-full object-cover"
-              [src]="entry().comic.coverUrl"
-              alt=""
-              draggable="false"
-            />
+            <app-image class="size-full" [src]="entry().comic.coverUrl" />
 
             @if (hasSheen()) {
               <span

@@ -118,6 +118,13 @@ describe('PackCard', () => {
     expect(logo.getAttribute('alt')).toBe('');
   });
 
+  it('la copertina mostra lo skeleton finché non è caricata', async () => {
+    expect(html.querySelector('app-skeleton')).not.toBeNull();
+    html.querySelector('app-image img')?.dispatchEvent(new Event('load'));
+    await fixture.whenStable();
+    expect(html.querySelector('app-skeleton')).toBeNull();
+  });
+
   it('a grandezza naturale mostra titolo, autore e volume', () => {
     expect(html.textContent).toContain('One Piece');
     // il numero ha lo stesso stile della carta piccola e del ventaglio
