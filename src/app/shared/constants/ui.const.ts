@@ -57,11 +57,6 @@ export const BUTTON_COLORS: Readonly<
   },
 };
 
-// ─── Avvio ───────────────────────────────────────────────────────────────────
-
-/** Se la prima navigazione non finisce mai, lo skeleton non deve restare per sempre */
-export const BOOT_SKELETON_TIMEOUT_MS = 10_000;
-
 // ─── Toast ───────────────────────────────────────────────────────────────────
 
 export const TOAST_MAX_VISIBLE = 3;

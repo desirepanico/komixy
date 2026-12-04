@@ -11,7 +11,7 @@ src/
 │   │   ├── guards/            user-role/ (user-role.guard + spec)
 │   │   ├── interceptors/      interceptor HTTP, uno per cartella: base-url/, timezone/, bearer-token/, guest-id/, token-expired/
 │   │   ├── layout/            shell dell'app: sidebar desktop, nav mobile
-│   │   └── providers/         provider di avvio, uno per cartella: core/ (provideCore), boot-skeleton/, http/ (provideHttp), i18n/, nav-direction/
+│   │   └── providers/         provider di avvio, uno per cartella: core/ (provideCore), http/ (provideHttp), i18n/, nav-direction/
 │   ├── features/              una cartella per area funzionale
 │   │   └── <feature>/         auth, comics, discover, library, not-found, pack, profile, ranking, releases
 │   │       ├── pages/         componenti collegati alle rotte (lazy)
@@ -35,7 +35,6 @@ public/
 scripts/
 ├── check-specs.mjs            controllo degli spec mancanti, lanciato da `npm run lint`
 ├── check-class-order.mjs      controllo dell'ordine dei membri di classe, lanciato da `npm run lint` (`--fix` riordina)
-├── check-skeleton.mjs         controllo dello skeleton di avvio di `src/index.html` (varianti, ospite, busta), lanciato da `npm run lint`
 └── ensure-deps.mjs            installa le dipendenze se sono cambiate, lanciato da solo prima di start, build, test, lint e knip
 vitest-base.config.mts         opzioni di Vitest per i test (ripristino automatico di mock e globali)
 knip.json                      configurazione di Knip (file, export e dipendenze inutilizzati), lanciato da `npm run knip`
@@ -106,11 +105,11 @@ Per aggiungere una feature nuova:
 
 ## Dove vanno le altre cose
 
-- **shared/constants**: costanti condivise, cinque file `*.const.ts` e nessuna sottocartella: `navigation.const.ts` (ordine delle pagine principali e gesti di swipe), `ui.const.ts` (colori dei bottoni, toast, messaggi, skeleton di avvio), `form.const.ts` (validazione), `pack.const.ts` (busta settimanale: strappo, carta, spotlight, ventaglio, pannello Top), `api.const.ts` (codici di errore dell'API → traduzioni, usati da `ApiErrorService`, e intestazioni degli interceptor). Ci stanno tutte le costanti dichiarate con `const`, anche quelle di una sola area. Regole in `.claude/rules/costanti.md`.
+- **shared/constants**: costanti condivise, cinque file `*.const.ts` e nessuna sottocartella: `navigation.const.ts` (ordine delle pagine principali e gesti di swipe), `ui.const.ts` (colori dei bottoni, toast, messaggi), `form.const.ts` (validazione), `pack.const.ts` (busta settimanale: strappo, carta, spotlight, ventaglio, pannello Top), `api.const.ts` (codici di errore dell'API → traduzioni, usati da `ApiErrorService`, e intestazioni degli interceptor). Ci stanno tutte le costanti dichiarate con `const`, anche quelle di una sola area. Regole in `.claude/rules/costanti.md`.
 - **shared/utils**: funzioni pure usate da due o più aree (feature, `core`, componenti shared), una per cartella con il suo spec: `utils/<nome>/<nome>.ts`. Una funzione usata da una sola area resta accanto a chi la usa (es. `features/auth/utils/` per quelle della feature); niente funzioni in `*.const.ts` o `*.model.ts` e niente `helpers.ts` generici. Regole in `.claude/rules/angular.md`, sezione "Cartelle".
 - **shared/models** e **shared/services**: modelli e servizi usati da più feature o da `core` (es. `ComicItem`, `UserRole`, `ViewportService`, `WeeklyRankingService`). Un servizio qui è un singleton, come tutti quelli `@Service()`.
 - **Errori delle chiamate**: ogni `catch` di una chiamata all'API passa l'errore (un `ApiErrorResponse`, o `null` se non viene dall'API) a `ApiErrorService.handle(error, { summary, detail })` (`shared/services/api-error`). I servizi convertono l'errore HTTP in `ApiErrorResponse` (`shared/utils/api-error-response`, con `status`, `code` e `message`) con un `catchError`. Se il suo `code` è presente in `API_ERROR_MESSAGES` (`api.const.ts`), mostra in un toast il messaggio `apiError.<codice>.summaryKo/detailKo` (`it.json` e `en.json`); senza codice, o con un codice sconosciuto, mostra il messaggio di default passato dalla chiamata. Un codice nuovo: voce in `API_ERROR_MESSAGES`, traduzioni in entrambe le lingue, riga nello spec.
-- **core/providers**: le funzioni di avvio `*.provider.ts` (`provideI18n()`, `provideNavDirection()`, `provideBootSkeleton()`). `provideCore()` le raccoglie e `app.config.ts` registra solo quella: un nuovo provider globale ha la sua cartella in `core/providers/` e si aggiunge in `core/providers/core/core.provider.ts`, non in `app.config.ts`. Il router resta in `app.config.ts`, con le sue opzioni.
+- **core/providers**: le funzioni di avvio `*.provider.ts` (`provideI18n()`, `provideNavDirection()`). `provideCore()` le raccoglie e `app.config.ts` registra solo quella: un nuovo provider globale ha la sua cartella in `core/providers/` e si aggiunge in `core/providers/core/core.provider.ts`, non in `app.config.ts`. Il router resta in `app.config.ts`, con le sue opzioni.
 - **core/interceptors**: interceptor HTTP funzionali (`*.interceptor.ts`, uno per cartella con il suo spec), registrati in `provideHttp()` (`core/providers/http/http.provider.ts`); cosa fa ciascuno è in `docs/architettura.md`. Un loader di dati (come quello di Transloco) non è un interceptor e sta in `shared/services`.
 - **core/guards**: guard delle rotte (`*.guard.ts`).
 - **core/layout**: shell dell'app (sidebar desktop, nav mobile, contenitore con lo swipe).

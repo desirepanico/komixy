@@ -29,7 +29,7 @@ L'app è zoneless e **tutto lo stato è un signal**: ciò che cambia nel tempo (
 
 ## Eccezione
 
-I provider di avvio (`core/providers`) possono usare `subscribe()` sugli eventi del router per un effetto sul DOM (la direzione di navigazione, lo skeleton di avvio): non producono stato dell'interfaccia. ESLint lo permette solo lì.
+I provider di avvio (`core/providers`) possono usare `subscribe()` sugli eventi del router per un effetto sul DOM (la direzione di navigazione): non producono stato dell'interfaccia. ESLint lo permette solo lì.
 
 ## Controlli
 

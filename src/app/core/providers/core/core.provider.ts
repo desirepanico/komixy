@@ -1,5 +1,4 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
-import { provideBootSkeleton } from '../boot-skeleton/boot-skeleton.provider';
 import { provideHttp } from '../http/http.provider';
 import { provideI18n } from '../i18n/i18n.provider';
 import { provideNavDirection } from '../nav-direction/nav-direction.provider';
@@ -13,6 +12,5 @@ export function provideCore(): EnvironmentProviders {
     provideHttp(),
     provideI18n(),
     provideNavDirection(),
-    provideBootSkeleton(),
   ]);
 }

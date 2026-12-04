@@ -20,6 +20,8 @@ import { ComicCardSkeleton } from '../comic-card-skeleton/comic-card-skeleton';
 export class DiscoverRow {
   protected readonly comicsNavigation = inject(ComicsNavigationService);
 
+  protected readonly placeholders = [1, 2, 3, 4, 5, 6];
+
   /** Titolo e sottotitolo già tradotti */
   public readonly title = input.required<string>();
   public readonly subtitle = input<string>('');
@@ -29,6 +31,4 @@ export class DiscoverRow {
   public readonly grid = input<boolean>(false);
   /** Finché i volumi non sono arrivati si vedono le card scheletro al posto delle card */
   public readonly loading = input<boolean>(false);
-
-  protected readonly placeholders = [1, 2, 3, 4, 5, 6];
 }
