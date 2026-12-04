@@ -19,7 +19,7 @@ src/
 │   │       ├── models/        tipi e interfacce della feature
 │   │       └── services/      servizi della feature (vedi "Dentro una feature")
 │   └── shared/                riutilizzabile da più feature e da core, non dipende da features
-│       ├── components/        componenti UI generici: app-tag, appButton, app-horizontal-scroller, app-empty-state, app-skeleton, app-image, app-field-wrapper, app-input-text, app-bookmark-button, app-brand, app-toast, app-hint, app-message, app-select-button, app-pack-card, app-card-fan, app-card-spotlight, ...
+│       ├── components/        componenti UI generici: app-tag, appButton, app-horizontal-scroller, app-empty-state, app-skeleton, app-skeleton-text, app-comic-card-skeleton, app-image, app-field-wrapper, app-input-text, app-bookmark-button, app-brand, app-toast, app-hint, app-message, app-select-button, app-pack-card, app-card-fan, app-card-spotlight, ...
 │       ├── constants/         costanti condivise, un file `*.const.ts` per ambito (al massimo cinque), senza sottocartelle (navigation, ui, form, pack, api)
 │       ├── directives/        direttive generiche: appSwipe, appInView, appViewportVisible
 │       ├── models/            modelli condivisi (comic, ranking-entry, user-role, nav-item, app-routes, button): solo tipi ed enum

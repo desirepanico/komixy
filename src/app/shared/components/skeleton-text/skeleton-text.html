@@ -1,0 +1,7 @@
+@for (row of rows(); track row) {
+  <app-skeleton
+    class="h-lh"
+    [class.w-3/4]="rows().length > 1 && $last"
+    [class.w-full]="!($last && rows().length > 1)"
+  />
+}
